@@ -36,9 +36,10 @@ Dự án giúp nhà trường và sinh viên dễ dàng theo dõi thông tin, t�
 ## 5. Hình ảnh
 *(Ghi chú: Bạn hãy chụp ảnh màn hình ứng dụng của mình, lưu vào thư mục `images` và thay thế hoặc bỏ comment các đường dẫn bên dưới)*
 - **Giao diện Quản lý (Admin Dashboard):**
-  <!-- ![Admin Dashboard](./images/admin_dashboard.png) -->
-- **Giao diện Đăng ký môn học (Student):**
-  <!-- ![Đăng ký môn học](./images/register_course.png) -->
+  <img width="1919" height="927" alt="image" src="https://github.com/user-attachments/assets/e585cb9f-6264-4088-8e72-e254d1b0dd4a" />
+- **Giao diện Đăng ký lớp học (Student):**
+  <img width="888" height="918" alt="image" src="https://github.com/user-attachments/assets/95017276-c3df-482b-886b-7071a78da449" />
+
 
 ## 6. Database Design
 Cơ sở dữ liệu bao gồm các bảng (Tables) chính sau:
