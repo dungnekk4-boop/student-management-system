@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Subject Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #f8fafc; color: #334155; display: flex; height: 100vh; }
+        .sidebar { width: 250px; background: #1e293b; color: white; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; }
+        .sidebar h2 { margin-top: 0; font-size: 20px; margin-bottom: 30px; color: #38bdf8; }
+        .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 10px 15px; margin-bottom: 10px; border-radius: 8px; transition: 0.3s; }
+        .nav-link:hover, .nav-link.active { background: #334155; color: white; }
+        .content { flex: 1; padding: 40px; overflow-y: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .btn { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: 500; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-danger { background: #ef4444; color: white; margin-top: auto; width: 100%; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; font-weight: 600; color: #475569; }
+        .link-button { background: none; border: none; padding: 0; cursor: pointer; font: inherit; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <a href="/students" class="nav-link">Sinh viên</a>
+        <a href="/classes" class="nav-link">Lớp học</a>
+        <a href="/subjects" class="nav-link active">Môn học</a>
+        <a href="/class-registration" class="nav-link" sec:authorize="hasRole('USER')">Đăng ký lớp học</a>
+        <form th:action="@{/logout}" method="post" style="margin-top: auto;">
+            <button type="submit" class="btn btn-danger">Đăng xuất</button>
+        </form>
+    </div>
+    
+    <div class="content">
+        <div class="header">
+            <h2>Quản lý Môn học</h2>
+            <a href="/subjects/new" class="btn btn-primary" sec:authorize="hasRole('ADMIN')">+ Thêm môn học</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mã Môn</th>
+                    <th>Tên Môn</th>
+                    <th>Số Tín Chỉ</th>
+                    <th>Lớp hiện có</th>
+                    <th sec:authorize="hasRole('ADMIN')">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="sub : ${subjects}">
+                    <td th:text="${sub.id}"></td>
+                    <td th:text="${sub.subjectCode}"></td>
+                    <td th:text="${sub.subjectName}"></td>
+                    <td th:text="${sub.credits}"></td>
+                    <td th:text="${sub.clazz != null ? sub.clazz.className : 'Chưa gán lớp'}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <a th:href="@{/subjects/{id}/edit(id=${sub.id})}" style="color:#3b82f6; margin-right: 10px;">Sửa</a>
+                        <form th:action="@{/subjects/{id}/delete(id=${sub.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="link-button" style="color:#ef4444;">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(subjects)}">
+                    <td colspan="6" sec:authorize="hasRole('ADMIN')" style="text-align: center; padding: 30px; color: #64748b;">Chưa có dữ liệu môn học.</td>
+                    <td colspan="5" sec:authorize="!hasRole('ADMIN')" style="text-align: center; padding: 30px; color: #64748b;">Chưa có dữ liệu môn học.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

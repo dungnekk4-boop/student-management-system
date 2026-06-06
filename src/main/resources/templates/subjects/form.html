@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Môn học</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #f8fafc; color: #334155; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .form-panel { width: 420px; background: white; border-radius: 8px; padding: 28px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); }
+        h2 { margin-top: 0; color: #1e293b; }
+        label { display: block; margin-top: 14px; font-weight: 600; }
+        input, select { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+        .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+        .btn { padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+    </style>
+</head>
+<body>
+    <form class="form-panel" th:action="@{${formAction}}" method="post">
+        <h2 th:text="${subject.id == null ? 'Thêm môn học' : 'Sửa môn học'}">Thêm môn học</h2>
+
+        <label for="subjectCode">Mã môn</label>
+        <input id="subjectCode" name="subjectCode" type="text" th:value="${subject.subjectCode}" required>
+
+        <label for="subjectName">Tên môn</label>
+        <input id="subjectName" name="subjectName" type="text" th:value="${subject.subjectName}" required>
+
+        <label for="credits">Số tín chỉ</label>
+        <input id="credits" name="credits" type="number" min="0" th:value="${subject.credits}">
+
+        <label for="clazzId">Lớp hiện có của môn học</label>
+        <select id="clazzId" name="clazzId">
+            <option value="">Chưa gán lớp</option>
+            <option th:each="clazz : ${classes}" th:value="${clazz.id}" th:text="${clazz.className}" th:selected="${subject.clazz != null && subject.clazz.id == clazz.id}"></option>
+        </select>
+
+        <div class="actions">
+            <a href="/subjects" class="btn btn-secondary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu môn học</button>
+        </div>
+    </form>
+</body>
+</html>

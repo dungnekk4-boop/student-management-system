@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm lớp học</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; margin: 0; background-color: #f8fafc; color: #334155; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .form-panel { width: 420px; background: white; border-radius: 8px; padding: 28px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12); }
+        h2 { margin-top: 0; color: #1e293b; }
+        label { display: block; margin-top: 14px; font-weight: 600; }
+        input { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
+        .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 22px; }
+        .btn { padding: 10px 18px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-secondary { background: #e2e8f0; color: #334155; }
+        .message { padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+<body>
+    <form class="form-panel" th:action="@{${formAction}}" method="post">
+        <h2 th:text="${clazz.id == null ? 'Thêm lớp học' : 'Sửa lớp học'}">Thêm lớp học</h2>
+        <div class="message" th:if="${error}" th:text="${error}"></div>
+
+        <label for="classCode">Mã lớp</label>
+        <input id="classCode" name="classCode" type="text" th:value="${clazz.classCode}" required>
+
+        <label for="className">Tên lớp</label>
+        <input id="className" name="className" type="text" th:value="${clazz.className}" required>
+
+        <label for="capacity">Giới hạn sĩ số</label>
+        <input id="capacity" name="capacity" type="number" min="1" th:value="${clazz.capacity}" placeholder="Để trống nếu không giới hạn">
+
+        <div class="actions">
+            <a href="/classes" class="btn btn-secondary">Hủy</a>
+            <button type="submit" class="btn btn-primary">Lưu lớp học</button>
+        </div>
+    </form>
+</body>
+</html>
